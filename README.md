@@ -1,86 +1,102 @@
 # Mahabharat: The Wheel of Fate
 
-A cinematic, story-driven browser game retelling the Mahabharata as a
-**multi-POV, morally-grey saga** — Game of Thrones gravitas, Prince of Persia
-presentation. Vanilla JavaScript + HTML5 Canvas. **No dependencies, no build step.**
+> A cinematic, **multi-POV, morally-grey** retelling of the Mahabharata — the original
+> game of thrones. Shipping as **two experiences from one codebase**: a 2D story-driven
+> platformer and a 3D third-person action-adventure.
 
-## Play
+![Mahabharat — the field of Kurukshetra at dusk](assets/keyart.jpg)
 
-Served over a local web server (image assets taint the canvas under `file://`):
+**Vanilla JavaScript. Three.js for 3D. No frameworks, no build step, no runtime
+servers — pure static files that run entirely in the browser.**
+
+## ▶ Play it
+
+| | Link |
+| --- | --- |
+| **2D story game** | **https://bhushan.github.io/mahabharat/** |
+| **3D action-adventure** | **https://bhushan.github.io/mahabharat/game3d.html** |
+
+> The 3D page streams a few MB of character models on first load — give it a moment.
+
+## What it is
+
+The Mahabharata is a succession war where everyone has a defensible claim and everyone
+loses something. This retelling leans into that: dark, dramatic, no clean heroes or
+villains. The saga is told across chapters from rival points of view — Arjuna, Karna,
+Krishna, Duryodhana, Shakuni — the same war seen through opposing eyes.
+
+- **2D mode** — a story-driven platformer with a cinematic shell: a title sequence,
+  letterboxed painted cutscenes with typewriter narration and character dialogue, and a
+  playable battlefield chapter (Chapter I — *The Reluctant Bow*, Arjuna's Gita moment).
+- **3D mode** — a real-time third-person action-adventure: a rigged, textured Arjuna with
+  idle / run / jump animation, roaming a golden-hour Kurukshetra rendered in Three.js.
+
+## Controls
+
+**2D** — `←/→` or `A/D` move · `Space` jump (hold to leap) · `F` shoot arrow ·
+`Enter` advance dialogue · `Esc` skip cutscene · `R` retry
+
+**3D** — `WASD` / arrows move · drag mouse to orbit the camera · scroll to zoom · `Space` jump
+
+## Run locally
+
+Image and model assets taint the canvas / fail CORS under `file://`, so use any static
+server:
 
 ```bash
+git clone git@github.com:bhushan/mahabharat.git
+cd mahabharat
 python3 -m http.server 8123
-# then open http://localhost:8123/index.html
+# 2D:  http://localhost:8123/index.html
+# 3D:  http://localhost:8123/game3d.html
 ```
-
-| Action | Keys |
-| --- | --- |
-| Move | `←` `→` / `A` `D` |
-| Jump (hold to leap higher) | `Space` / `↑` / `W` |
-| Shoot arrow | `F` / `J` |
-| Advance dialogue | `Enter` |
-| Skip cutscene | `Esc` |
-| Retry chapter | `R` |
-| Fullscreen | ⛶ button (or double-click the frame) |
-
-Flow: **Title → Prologue → Chapter I cutscene → playable battlefield → outro.**
 
 ## Tests
 
-Pure game logic (collision, gravity, stomp/arrow detection) is unit-tested:
+Pure game logic (collision, gravity, stomp/arrow detection, jump shaping) is unit-tested
+with the Node test runner — no dependencies:
 
 ```bash
 node --test
 ```
 
-## Architecture (single responsibility per file)
+## How it's built
 
-| File | Responsibility |
-| --- | --- |
-| `js/physics.js` | Pure collision/movement math (UMD: browser **and** Node tests) |
-| `js/characters.js` | Playable roster + per-hero stats/abilities |
-| `js/level.js` | Level layout data |
-| `js/story.js` | The saga: chapters + cutscene beats (the writing) |
-| `js/assets.js` | Image registry + loader with progress |
-| `js/input.js` | Keyboard → semantic actions (physical key codes) |
-| `js/ui.js` | Canvas drawing helpers (cover-fit, letterbox, typewriter, sprites) |
-| `js/scene-manager.js` | Active scene + fade transitions |
-| `js/scene-title.js` | Cinematic title card |
-| `js/scene-cutscene.js` | Letterboxed painted panels + dialogue |
-| `js/scene-play.js` | The platformer chapter |
-| `js/main.js` | Boot: load assets, register scenes, run loop |
+Single-responsibility modules, no bundler.
 
-Art (`assets/`) is AI-generated in one locked painted style: key art, story
-panels, character portraits, hero/enemy sprites, battlefield + ground textures.
+**2D engine** — `physics.js` (pure collision math, also runs under Node tests),
+`mechanics.js` (coyote time, jump buffering, variable jump), `scene-manager` +
+`scene-title` / `scene-cutscene` / `scene-play`, `story.js` (the saga as data),
+`assets` / `input` / `ui`.
 
-## 3D track (`game3d.html`)
+**3D engine** (`js/three/`, ES modules + importmap) — `world` (environment, lighting,
+fog), `camera-rig` (orbit-follow camera), `controller` (camera-relative movement +
+collision), `character` (rigged GLB loader, multi-clip animation blending), `main3d`
+(boot/loop). Three.js is **vendored locally** under `js/vendor/` — no CDN at runtime.
 
-A parallel 3D build (full free-roam third-person action-adventure) is underway:
+## Art & assets
 
-- **Three.js**, vendored locally under `js/vendor/` and loaded via importmap — no
-  CDN, no build step. The shipped game is static files; nothing paid runs at play time.
-- `js/three/` — `world` (environment/lighting), `camera-rig` (orbit follow),
-  `controller` (camera-relative movement + collision), `character` (rigged GLB
-  loader + animation), `main3d` (boot/loop).
-- `models/arjuna.glb` — rigged, textured Arjuna (Higgsfield `image_to_3d` / Meshy)
-  from a front A-pose reference. `models/{idle,run,jump}.glb` are same-rig,
-  untextured clip donors; their animations are bound onto the textured base model
-  (root motion stripped → in-place) and crossfaded by movement state.
-- Done: 3D world, third-person controller/camera, rigged hero with idle/run/jump
-  blended animation.
-- Next: shoot/attack clip + 3D combat & enemies, story integration (2D shell → 3D).
+All art is AI-generated in one locked painted style and committed as static files:
+
+- **Painted 2D** — key art, story-panel cutscenes, character portraits, hero/enemy
+  sprites, battlefield background and ground textures (Higgsfield image models).
+- **3D** — Arjuna as a rigged, textured `.glb` generated from a front A-pose reference
+  via Higgsfield's `image_to_3d` (Meshy), with idle / run / jump animation clips bound
+  onto the same skeleton.
+
+Nothing paid runs at play time — generation was a one-time, build-side step.
 
 ## Roadmap
 
-- **Part 1 (done)** — cinematic shell: title, cutscene system, Prologue +
-  Chapter I (Arjuna) with intro/outro.
-- **Part 2 (in progress)** — game feel: coyote time, jump buffering, variable
-  jump height, look-ahead camera, screen shake + hit-stop; enemy types
-  (patrolling, spear-thrower, two-hit brute) with knockback/hit-flash;
-  graphics polish (god-rays, ambient embers, vignette, warm grade, arrow
-  trails, richer platforms); fullscreen. *Still to come: animated spritesheets,
-  ledge-grab/dodge, melee.*
-- **Part 3** — the rival chapters: Karna, Krishna, Duryodhana, Shakuni — each a
-  playable POV with its own level and boss.
-- **Part 4** — audio (voiced narration + score), GoT-style branching choices,
-  save system, saga-map chapter select, credits.
+- [x] 2D cinematic shell: title, cutscene system, Prologue + Chapter I
+- [x] 2D game feel + enemy variety + graphics polish; fullscreen
+- [x] 3D foundation: world, third-person controller/camera, rigged hero with blended animation
+- [ ] 3D combat + enemies (archery, Kaurava ranks)
+- [ ] Wire the 2D story shell into the 3D world (one continuous game)
+- [ ] The rival chapters: Karna, Krishna, Duryodhana, Shakuni
+- [ ] Audio (voiced narration + score), branching choices, save system
+
+---
+
+*A solo, AI-assisted build. Story and art are an original interpretation of the
+Mahabharata for educational and creative purposes.*
