@@ -1,0 +1,111 @@
+:root {
+  --ink: #2a1a0c;
+  --gold: #f2c14e;
+  --parchment: #f0e2c4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% -10%, #3a2415 0%, #1a0f07 60%, #0c0703 100%);
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--parchment);
+  padding: 24px;
+}
+
+.stage { text-align: center; }
+
+.title {
+  margin: 0 0 14px;
+  font-size: clamp(26px, 5vw, 42px);
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-shadow: 0 2px 0 #5a3d10, 0 0 24px rgba(242, 193, 78, 0.35);
+}
+.title span {
+  display: block;
+  font-size: 0.5em;
+  letter-spacing: 6px;
+  color: var(--parchment);
+  opacity: 0.85;
+}
+
+.frame {
+  position: relative;
+  display: inline-block;
+  padding: 10px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #6e4a22, #3a2410);
+  box-shadow:
+    0 0 0 2px #f2c14e55,
+    0 20px 50px rgba(0, 0, 0, 0.6),
+    inset 0 0 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Fullscreen toggle button */
+#fs-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  line-height: 1;
+  color: #f2c14e;
+  background: rgba(20, 10, 4, 0.45);
+  border: 1px solid rgba(242, 193, 78, 0.45);
+  border-radius: 8px;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.2s, background 0.2s;
+  z-index: 5;
+}
+.frame:hover #fs-btn { opacity: 0.9; }
+#fs-btn:hover { background: rgba(40, 20, 8, 0.8); opacity: 1; }
+
+/* Fullscreen: fill the screen, scale the 16:9 canvas, letterbox the rest. */
+.frame:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  border-radius: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+  box-shadow: none;
+}
+.frame:fullscreen canvas {
+  width: min(100vw, 177.78vh);
+  height: min(56.25vw, 100vh);
+  border-radius: 0;
+}
+
+canvas {
+  display: block;
+  border-radius: 8px;
+  image-rendering: optimizeQuality;
+  background: #e8b87a;
+  max-width: 100%;
+  height: auto;
+}
+
+.hint {
+  margin: 16px auto 0;
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #d8c7a0;
+}
+.hint b {
+  color: var(--gold);
+  background: rgba(242, 193, 78, 0.1);
+  padding: 1px 7px;
+  border-radius: 5px;
+}

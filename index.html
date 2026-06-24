@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahabharat: The Wheel of Fate</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="frame">
+      <canvas id="game" width="960" height="540"></canvas>
+      <button id="fs-btn" title="Fullscreen (or double-click)" aria-label="Toggle fullscreen">⛶</button>
+    </div>
+    <p class="hint">
+      <b>←/→</b> move &nbsp;·&nbsp; <b>Space</b> jump (hold to leap) &nbsp;·&nbsp;
+      <b>F</b> arrow &nbsp;·&nbsp; <b>Enter</b> advance &nbsp;·&nbsp;
+      <b>Esc</b> skip &nbsp;·&nbsp; <b>R</b> retry
+    </p>
+  </main>
+
+  <!-- Load order: pure libs & data, then core systems, then scenes, then boot. -->
+  <script src="js/physics.js"></script>
+  <script src="js/mechanics.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/level.js"></script>
+  <script src="js/story.js"></script>
+
+  <script src="js/assets.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/scene-manager.js"></script>
+
+  <script src="js/scene-title.js"></script>
+  <script src="js/scene-cutscene.js"></script>
+  <script src="js/scene-play.js"></script>
+
+  <script src="js/main.js"></script>
+  <script src="js/fullscreen.js"></script>
+</body>
+</html>

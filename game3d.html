@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahabharat 3D — Kurukshetra</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; overflow: hidden; font-family: Georgia, serif; }
+    #c { display: block; width: 100vw; height: 100vh; }
+    .hud {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      color: #f3ead4; background: rgba(10,5,2,0.45); border: 1px solid rgba(242,193,78,0.35);
+      padding: 8px 18px; border-radius: 10px; font-size: 14px; letter-spacing: 0.5px; pointer-events: none;
+    }
+    .hud b { color: #f2c14e; }
+    .tag { position: fixed; top: 16px; left: 18px; color: #f2c14e; font-size: 18px; letter-spacing: 3px; text-shadow: 0 2px 6px #000; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "./js/vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <div class="tag">MAHABHARAT · 3D</div>
+  <pre id="err" style="position:fixed;top:44px;left:18px;color:#ff6a6a;font:13px monospace;white-space:pre-wrap;max-width:80vw;z-index:9;text-shadow:0 1px 2px #000"></pre>
+  <script>
+    // Surface any fatal error on screen so problems are visible, not silent.
+    addEventListener('error', (e) => { document.getElementById('err').textContent += 'Error: ' + (e.message || e.error) + '\n'; });
+    addEventListener('unhandledrejection', (e) => { document.getElementById('err').textContent += 'Error: ' + ((e.reason && e.reason.message) || e.reason) + '\n'; });
+  </script>
+  <div class="hud"><b>WASD</b> move &nbsp;·&nbsp; drag mouse to orbit &nbsp;·&nbsp; <b>Space</b> jump &nbsp;·&nbsp; scroll to zoom</div>
+  <script type="module" src="js/three/main3d.js"></script>
+</body>
+</html>
