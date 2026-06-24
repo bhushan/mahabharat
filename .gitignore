@@ -3,3 +3,9 @@
 _smoke.html
 _t.html
 .env.local
+.claude/settings.local.json
+
+# The global gitignore excludes any "vendor" dir; we ship vendored Three.js,
+# so re-include it here (force-added because parent-dir excludes still apply).
+!js/vendor/
+!js/vendor/**
